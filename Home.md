@@ -1,18 +1,32 @@
-# Willkommen in der CC2 Mod-Sammlung
+# Entwickler Guide Index
 
-Dies ist die zentrale Wissensdatenbank für die umfangreiche Carrier Command 2 Mod-Kollektion. Hier findest du technische Details, Anleitungen und Best Practices für die Entwicklung.
+Willkommen im lokalen Modding-Wiki für Carrier Command 2. Diese Dokumentation spiegelt die offiziellen Wikis wider und enthält exklusive technische Analysen.
 
-## 📚 Inhalt
+## 📚 Grundlagen
+*   **[Projekt Entwicklung](Projekt_Entwicklung.md)**
+    *   Chronologie des Projekts
+    *   Vom Ordner zur Automatisierung
+    *   Workspace-Übersicht
+*   **[Modding Grundlagen](Modding_Grundlagen.md)**
+    *   Wie Mods funktionieren (Dateistruktur & `mod.xml`)
+    *   Das Override-System
+    *   Nutzung des `mod_dev_kit`
+    *   Kompilierung von Assets
 
-### [Mod-Liste](Mod-Liste)
-Eine kategorisierte Übersicht aller enthaltenen Mods (über 100 Einträge), inklusive technischer Analyse und Verbesserungsvorschlägen.
+## 🔧 Scripting & Lua
+*   **[Lua Referenz](Lua_Referenz.md)**
+    *   Alle verfügbaren Lua-Funktionen
+    *   Unterschied zwischen Native- und Lua-Funktionen
+    *   Wichtige Funktionen wie `update_world_to_screen`
 
-### [Technische Referenz](Technische-Referenz)
-Das Herzstück für Entwickler. Hier wird jede Mod technisch zerlegt (XML/Lua Analyse).
+## ⚙️ Spiel-Mechaniken & Konstanten
+*   **[Spiel-Konstanten Analyse](Game_Constants_Analyse.md)**
+    *   **NEU:** Analyse der `constants.txt`
+    *   Waffenschaden & Explosionsradien ändern
+    *   Fahrzeug-TP, Rüstung und Treibstoff anpassen
+    *   Produktionskosten und -zeiten
+    *   KI- und Umwelt-Einstellungen
 
-### [Best Practices](Best-Practices)
-Der "Golden Standard" für sauberes Modding in CC2. Do's and Don'ts für XML-Tuning und Lua-Scripting.
-
-## 🤝 Mitmachen
-
-Dieses Wiki lebt von der Community. Wenn du Fehler findest oder Ergänzungen hast, kannst du gerne [ein Issue eröffnen](https://github.com/Jufie-bot/CC2-Mod-Sammlung/issues) oder direkt Änderungen vorschlagen.
+## 📖 Bestehende Dokumentation
+*   **[Technisches Entwickler Handbuch](Technisches_Entwickler_Handbuch.md)** (Legacy / Spezifische Projekt-Infos)
+*   **[Code Detail Analyse](Code_Detail_Analyse.md)** (Analyse von Fremd-Mods)
