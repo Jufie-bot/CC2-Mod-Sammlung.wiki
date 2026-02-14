@@ -75,6 +75,75 @@
 
 ---
 
+
+## 4. Vehicle Mods
+
+### 2x Vehicle Water Speed
+*   **Kategorie:** Physics / Stat Tweak
+*   **Dateien:** `vehicle_chassis_wheel_heavy.xml`, `vehicle_chassis_wheel_medium.xml`, etc.
+*   **Analyse:**
+    *   Erhöht die `magnitude` des `force_emitter` (name="water").
+    *   Beispiel (`wheel_heavy`): Magnitude 23.0 (Vanilla ist deutlich niedriger).
+*   **Code-Detail:**
+    ```xml
+    <force_emitter name="water" magnitude="23.0">
+    ```
+*   **Hinweis:** Einfacher XML-Tweak, keine Script-Abhängigkeiten.
+
+### Vehicle IDs
+*   **Kategorie:** UI / Scripting
+*   **Dateien:** `screen_vehicle_control.lua`
+*   **Analyse:**
+    *   Erweitert das UI-Scripting massiv (3000+ Zeilen).
+    *   Definiert globale State-Tabellen (`g_selection`, `g_highlighted`) zur Verwaltung von Unit-Selektionen.
+    *   Implementiert eigene Rendering-Funktionen (`ui_render_selection_carrier_vehicle_overview`), um IDs und zusätzliche Status-Infos über Fahrze Icons zu zeichnen.
+*   **Code-Detail:**
+    *   Nutzt `imgui`-ähnliche Strukturen für Fenster und Listen.
+    *   Scheint Performance-intensiv zu sein (viele Loops über alle Vehikel in `update`).
+
+### Muffled Carrier Engine
+*   **Kategorie:** Audio / Asset Replacement
+*   **Analyse:**
+    *   Reine Audio-Mod (nur `.ogg` Dateien in `content/audio`).
+    *   Keine Änderungen an XML oder Lua.
+    *   Sicher zu kombinieren mit allen Code-Mods.
+
+---
+
+## 5. UI Mods
+
+### UI Enhancer
+*   **Kategorie:** UI Overhaul
+*   **Dateien:** `screen_radar.lua`, etc.
+*   **Analyse:**
+    *   Ersetzt die Standard-Radar-Logik komplett.
+    *   **Feature:** Multi-Layer Depth Scan. Es werden 4 "Ebenen" (`g_scan_layer_count = 4`) gescannt und in verschiedenen Farben (`g_layer_colors`) dargestellt.
+    *   **Feature:** Kollisionswarnung. Prüft `min_distance` und gibt Warnungen (`upp_collision`) aus, wenn Objekte zu nah sind.
+*   **Code-Detail:**
+    ```lua
+    -- screen_radar.lua
+    for i=1, g_scan_layer_count do
+        g_depth_data[i][g_scan_cursor].depth = math.min(g_max_scan_distance, this_vehicle_object:get_carrier_raycast(scan_angle, -0.02 * i))
+    end
+    ```
+
+---
+
+## 6. Overhaul Mods
+
+### Revolution 1.6-2 (Core)
+*   **Kategorie:** Framework / Overhaul
+*   **Dateien:** `library_vehicle.lua`, `library_ui.lua`, etc.
+*   **Analyse:**
+    *   Dient als Basis-Framework für andere Revolution-Module.
+    *   **Hook-System:** Implementiert Hooks wie `g_revolution_custom_vehicle_chassis_data`, erlaubt es Sub-Mods, eigene Fahrzeug-Daten zu injizieren, ohne Core-Files zu überschreiben.
+    *   **Airlift-Logic:** `g_mod_allow_airlift` Tabelle erlaubt feingranulare Kontrolle darüber, welche Vehikel geflogen werden können.
+    *   **Autoland:** Eigene `setup_autoland`-Funktion mit komplexer Wegpunkt-Berechnung für Landeanflüge.
+*   **Verbesserung:**
+    *   Sehr mächtiges Framework. Entwickler von Unit-Mods sollten prüfen, ob sie sich in dieses Framework einklinken können, statt Vanilla-Methoden zu überschreiben.
+*
+---
+
 ## 3. Weapon Mods
 *(Analyse folgt)*
 
