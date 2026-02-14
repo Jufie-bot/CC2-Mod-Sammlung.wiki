@@ -148,6 +148,52 @@
 
 ---
 
+## 5. Vehicle Mods
+
+### **Luz's Naval Expansion Beta - 1.0.1 (Autor: Luz)**
+*   **Beschreibung:** Verwandelt das kleine Navy-Schiff (Needlefish) in einen Mini-Träger/Logistik-Schiff.
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_chassis_ship_small.xml`
+    *   **Änderung:** Ersetzt das Chassis komplett durch eine Konstruktion aus `aircraft_carrier_shell`-Meshes. Fügt `logistics_left` und `logistics_right` (Typ 7) Connectors hinzu.
+*   **Kompatibilität:** Überschreibt das Standard-Needlefish-Chassis. Inkompatibel mit *Needlefish Mk2*.
+
+### **Mule 2 (Autor: N/A)**
+*   **Beschreibung:** Schwer bewaffnete, 8-rädrige Version des Mule.
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_chassis_wheel_mule.xml`
+    *   **Änderung:** Fügt zusätzliche Räderpaare und Waffen-Attachments (`air_defence_missile_stand`) fest ins Chassis ein.
+*   **Technik:** Nutzt Mesh-Transforms, um die zusätzlichen Räder zu positionieren.
+
+### **Needlefish Mk2 (Autor: N/A)**
+*   **Beschreibung:** Raketenboot-Variante.
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_chassis_ship_small.xml`
+    *   **Änderung:** Fügt Raketensilos (`cruise_missile_silo_base`) zum Standard-Hull hinzu.
+*   **Konflikt:** Überschreibt ebenfalls `vehicle_chassis_ship_small.xml` -> Konflikt mit Luz's Expansion.
+
+### **Callsigns for Vehicles (Autor: N/A)**
+*   **Beschreibung:** Fügt wahrscheinlich Callsigns zur UI hinzu.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vehicle_control.lua`
+    *   **Problem:** Überschreibt das komplette Map-Screen-Script mit einer (vermutlich) veralteten Version (nutzt globale `g_selection_vehicle_id` statt `g_selection` Table).
+*   **Warnung:** Hohes Risiko, Vanilla-UI-Fixes oder neue Map-Features zu brechen.
+
+### **Logistics+ (Autor: N/A)**
+*   **Beschreibung:** Automatisierungsskript für Logistik.
+*   **Code-Analyse:**
+    *   **Datei:** `library_custom_7.lua`
+    *   **Funktion:** Fügt Logik hinzu, um Barge-Aufträge automatisch zu generieren.
+
+### **Lubricant (Carrier) (Autor: N/A)**
+*   **Beschreibung:** "Lubricant" Mod, der den Träger beleuchtet.
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_chassis_carrier.xml`
+    *   **Änderung:** Fügt diverse Lichtquellen (`bridge_control_light`) hinzu. Rein visuell.
+
+### **Utility (Autor: N/A)**
+*   **Fahrzeuge:** Razor (`vehicle_chassis_rotor_small.xml`) und Manta (`vehicle_chassis_wing_heavy.xml`).
+*   **Änderung:** Fügt kleine Utility-Slots (`left_small`, `right_small`) zum Razor und Bomben-Slots zum Manta hinzu.
+
 ## 6. Audio Mods
 
 ### General Audio Mods (Alarm, Sound Enhancement, etc.)
@@ -175,7 +221,92 @@
 ---
 
 ## 3. Weapon Mods
-*(Analyse folgt)*
+
+### **15mm Turrets (Autor: N/A)**
+*   **Beschreibung:** Ermöglicht die Nutzung von 15mm-Türmen.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vehicle_loadout.lua`
+    *   **Logik:** Erweitert das Loadout-Script, um die 15mm-Variante korrekt im UI anzuzeigen und ausrüstbar zu machen.
+
+### **Naval Gun Stabilizer (Autor: N/A)**
+*   **Beschreibung:** Stabilisiert das Hauptgeschütz des Trägers.
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_attachment_carrier_turret_main_gun.xml`
+    *   **Änderung:** Passt vermutlich die `constraints` des Turms an oder entfernt sie, um freiere Rotation/Stabilisierung zu ermöglichen (Vergleich mit Vanilla zeigt strukturelle Änderungen an den `bodies`).
+
+### **Island turret placement QoL (Autor: N/A)**
+*   **Beschreibung:** Verbessertes Platzieren von Insel-Türmen.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vehicle_control.lua`
+    *   **Logik:** Modifiziert das Karten-Skript (`ui_render_selection_command_center`), um wahrscheinlich das Grid-Snapping oder die Platzierungsregeln zu lockern/verbessern.
+
+### **Salty's Missile Damage Edit (Autor: SaltySeabisc)**
+*   **Beschreibung:** +5% Schaden für Raketen.
+*   **Code-Analyse:**
+    *   **Datei:** `constants.txt` (Script-Override).
+    *   **Änderung:**
+        *   `missile_1_explosion_damage_scale` 1.0 -> 1.05
+        *   `missile_2_explosion_damage_scale` 1.0 -> 1.05
+        *   `missile_tv_explosion_damage_scale` 1.0 -> 1.05
+    *   **Technik:** Nutzt die saubere Methode via `constants.txt` Override.
+
+### **Speed Mods (2x Cruise Speed, Gentle Buff, Supersonic)**
+*   **Beschreibung:** Erhöhen die Geschwindigkeit von Raketen.
+*   **Code-Analyse:**
+    *   **Dateien:** `missile_cruise.xml`, `missile_2.xml`, etc.
+    *   **Technik:**
+        *   Diese Mods definieren den **physikalischen Körper** (`body`) der Rakete neu.
+        *   **Trace:** Die Mods setzen die Masse oft auf sehr niedrige Werte (z.B. `mass="1.0"` oder `0.1` bei Reformat).
+        *   **Effekt:** Da die Schubkraft (`thruster`) der Waffe gleich bleibt, sorgt die verringerte Masse (F=m*a) für eine drastisch höhere Beschleunigung.
+    *   **Hinweis:** Vanilla-Dateien haben oft keine expliziten `body`-Definitionen an dieser Stelle (nutzen Defaults), weshalb diese Mods durch das Hinzufügen expliziter, leichter Bodies funktionieren.
+
+### **Missile / Torpedo Reformat (Autor: N/A)**
+*   **Beschreibung:** Überarbeitung von Raketen und Torpedos.
+*   **Code-Analyse:**
+    *   **Dateien:** `missile_1.xml` bis `missile_5.xml`, `torpedo.xml`.
+    *   **Änderung:**
+        *   Definiert explizite `bodies` mit `mass="0.1"` (sehr leicht -> sehr schnell).
+        *   Passt `bounding_radius` und Collision-Boxen an.
+        *   Scheint ein komplettes Rebalancing der Flugphysik durch Masseverringerung zu sein.
+
+### **Visual / Audio Replacements**
+*   **Cement bomb / Mark84 bomb**: Reine Mesh-Replacements (`.mesh`), keine Logik-Änderungen.
+*   **Torpedo & Missile Wolfenstein alarm**: Reines Audio-Replacement (`telemetry07.ogg`), ersetzt den Alarm-Sound.
 
 ## 4. UI Mods
-*(Analyse folgt)*
+
+### **AdvancedRadar (Autor: N/A)**
+*   **Beschreibung:** Fügt "Terrain Masking" zum Radar hinzu.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vision_radar.lua`
+    *   **Logik:** Definiert `radar_islands` (feste Koordinaten/Radien) und eine `is_scan_blocked` Funktion. Versteckt Radar-Blips, wenn sie hinter diesen definierten Inseln sind.
+*   **Besonderheit:** Simuliert Sichtlinien-Blockierung basierend auf hardcodierten Insel-Positionen.
+
+### **Higher Resolution Radar (Autor: N/A)**
+*   **Beschreibung:** Stark verbessertes Radar-Interface.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vision_radar.lua`
+    *   **Änderungen:**
+        *   Vergrößert den Radar-Radius von 50 auf 110 Pixel.
+        *   Zeigt **Unit-IDs** als Text neben den Blips an.
+        *   Zeigt **Richtungs-Vektoren** (Linien) für Flugzeuge und Fahrzeuge an.
+        *   Fügt 15-Grad-Markierungen am Rand hinzu.
+
+### **Radar Range 20km (Autor: N/A)**
+*   **Beschreibung:** Erhöht die maximale Zoom-Stufe.
+*   **Code-Analyse:**
+    *   **Datei:** `screen_vision_radar.lua`
+    *   **Änderung:** Erweitert `g_ranges` um einen 20.000m Eintrag.
+
+### **Tactical Operations Centre 1.5 (TOC) (Autor: N/A)**
+*   **Beschreibung:** Massiver Umbau des Carrier-Innenlebens (Brücke/Hangar).
+*   **Code-Analyse:**
+    *   **Datei:** `vehicle_chassis_carrier.xml`
+    *   **Inhalt:** Fügt neue Räume (`specops-room`), Terminals (`hangar terminal`), Sitze, Lichter und Steuerungen hinzu.
+    *   **Technik:** Nutzt dutzende neue Meshes und Collision-Bodies (`box`), um das Schiffsinnere physikalisch begehbar zu erweitern.
+*   **Konflikt:** Kollidiert zwangsläufig mit jedem anderen Mod, der den Carrier-Rumpf (Chassis) bearbeitet (z.B. *Lubricant*).
+
+### **UI Enhancer (Autor: N/A)**
+*   **Beschreibung:** Kompletter UI-Overhaul.
+*   **Analyse:** Enthält 27 Script-Dateien, die fast alle Bildschirme (Steuerung, Inventar, HUD, Map) ersetzen.
+*   **Konfliktpotenzial:** Sehr hoch. Inkompatibel mit fast allen anderen UI-Mods (z.B. *Callsigns for Vehicles*), es sei denn, Kompatibilitäts-Patches (wie *FC Navy x UI Enhancer*) werden genutzt.
