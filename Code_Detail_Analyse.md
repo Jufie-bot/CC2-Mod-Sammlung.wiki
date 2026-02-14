@@ -107,6 +107,16 @@
     *   Reine Audio-Mod (nur `.ogg` Dateien in `content/audio`).
     *   Keine Änderungen an XML oder Lua.
     *   Sicher zu kombinieren mit allen Code-Mods.
+### Specialized Chassis UI
+*   **Kategorie:** UI / Vehicle Overhaul
+*   **Dateien:** `screen_vehicle_control.lua` (und viele andere Screens)
+*   **Analyse:**
+    *   Massiver Rewrite der Fahrzeug-Steuerung.
+    *   **Feature:** Erweiterte Darstellung von Fahrzeug-Icons auf der Map (`ui_render_selection_carrier_vehicle_overview`).
+    *   **Feature:** Detaillierte Status-Fenster für spezifische Chassis-Typen (`imgui_vehicle_chassis_loadout`).
+    *   **Code-Detail:**
+        *   Nutzt `g_ui` (imgui-Wrapper) intensiv für Fenster-Management.
+        *   Eigene `render_selection_vehicle` Funktion, die je nach Chassis-Typ unterschiedliche Optionen (Self-Destruct, Camera, Loadout) anzeigt.
 
 ---
 
@@ -127,9 +137,29 @@
     end
     ```
 
+### Higher Resolution Radar
+*   **Kategorie:** UI Mod
+*   **Dateien:** `screen_vision_radar.lua`
+*   **Analyse:**
+    *   Erhöht die Radar-Auflösung und Reichweite.
+    *   **Zoom-Levels:** Implementiert 3 Zoom-Stufen (2km, 5km, 10km) via `g_ranges = { 2000, 5000, 10000 }`.
+    *   **Targeting:** Zeichnet Linien zu Zielen und zeigt IDs an.
+    *   **Missile Warning:** Berechnet Distanz zu feindlichen Raketen (`hostile_missile_dist`) und spielt Warntöne ab (`update_play_sound(9)`).
+
 ---
 
-## 6. Overhaul Mods
+## 6. Audio Mods
+
+### General Audio Mods (Alarm, Sound Enhancement, etc.)
+*   **Kategorie:** Audio / Asset Replacement
+*   **Analyse:**
+    *   Die meisten Audio-Mods (z.B. *Wolfenstein Alarm*, *Skidders Pack*) sind reine Asset-Replacements (.ogg Dateien).
+    *   Einige (z.B. *Skidders Pack*) enthalten XML-Tweaks (`missile_cruise.xml`), um Audio-Events mit neuen Sound-Dateien zu verknüpfen.
+    *   **Technisch:** Unkritisch für Code-Konflikte, solange keine Logik-Scripte enthalten sind.
+
+---
+
+## 7. Overhaul Mods
 
 ### Revolution 1.6-2 (Core)
 *   **Kategorie:** Framework / Overhaul
