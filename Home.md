@@ -28,6 +28,7 @@
 ---
 
 ### 🔬 Aktueller Fokus
+- **Knowledge Base Integration**: Übernahme technischer Referenzen (Einheiten, Attachments, Lua) aus der Community-KB.
 - **Integration Revolution-Mod**: Harmonisierung von Skynet AI mit dem Revolution Framework.
 - **Radar-Physik**: Analyse der Radar Cross Section (RCS) Berechnung in CC2.
 

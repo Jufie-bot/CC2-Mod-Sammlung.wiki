@@ -19,28 +19,48 @@ Jeder Bildschirm auf dem Carrier (und das HUD) hat seine eigene Lua-Instanz.
     *   Hier passiert die Logik und das Zeichnen (Rendering).
 3.  **`input()`**: Verarbeitet Eingaben (Maus, Tastatur).
 
-## Native Funktionen (C++)
-Diese Funktionen sind im Spiel hardcodiert und bieten hohe Performance.
+## 2. Native Funktionen (C++)
+Diese Funktionen sind im Spiel hardcodiert und bieten hohe Performance. Die meisten beginnen mit `update_*`.
 
-### Welt-zu-Bildschirm Projektion
-*   **`update_world_to_screen(world_pos)`**
-    *   *Verwendung:* Projiziert eine 3D-Weltkoordinate auf 2D-Bildschirmkoordinaten.
-    *   *Wichtig für:* HUD-Elemente, Zielmarker, Namensschilder über Fahrzeugen.
-    *   *Beispiel:* `local screen_pos = update_world_to_screen(target_pos)`
+### System & Navigation
+*   **`e_active_input = update_get_active_input_type()`**: Gibt den aktuellen Eingabemodus zurück (`keyboard` oder `controller`).
+*   **`string = update_get_loc(e_loc)`**: Gibt den lokalisierten Text für einen Index aus `e_loc` zurück.
+*   **`Vehicle = update_get_screen_vehicle()`**: Gibt das Handle für das Fahrzeug zurück, an dem der Bildschirm montiert ist.
+*   **`update_set_screen_state_exit()`**: Beendet den aktuellen Bildschirm/Kamera-Modus.
+*   **`update_play_sound(e_audio_effect_type)`**: Löst einen Soundeffekt aus (nur zu Fuß/On-Foot verfügbar).
 
 ### UI Rendering
 *   **`update_ui_text(x, y, text, width, alignment, color, 0)`**: Zeichnet Text.
 *   **`update_ui_image(x, y, atlas_index, color, rotation)`**: Zeichnet ein Icon aus dem Texture-Atlas.
 *   **`update_ui_line(x1, y1, x2, y2, color)`**: Zeichnet eine Linie.
 *   **`update_ui_rectangle(x, y, w, h, color)`**: Zeichnet ein gefülltes Rechteck.
+*   **`update_world_to_screen(world_pos)`**: Projiziert eine 3D-Weltkoordinate auf 2D-Bildschirmkoordinaten.
 
-### Input Management
-*   **`update_add_ui_interaction(text, input_enum)`**: Zeigt eine Taste/Button-Interaktion unten links an.
-*   **`update_add_ui_interaction_special(text, special_enum)`**: Für komplexe Inputs wie Drosselklappe (Throttle) oder Lenkung.
+---
 
-## Lua-Funktionen (Libraries)
-Diese Funktionen sind in den `library_*.lua` Dateien definiert und können von dir eingesehen/geändert werden.
+## 3. Objekt-Methoden (OO)
 
-*   **`begin_load()`**
-*   **`update_ui_rectangle_outline()`**
-*   **`get_screen_from_world()`** (Achtung: Anders als `update_world_to_screen`, meist für 2D-Karten gedacht).
+### Fahrzeug-Methoden (v:...)
+Fahrzeug-Objekte (`Vehicle`) sind der Hauptweg zur Interaktion mit Einheiten.
+*   **`ref = v:get()`**: Aktualisiert das Lua-Objekt mit Werten aus der Engine. Gibt `nil` zurück, wenn das Fahrzeug nicht (mehr) existiert.
+*   **`index = v:get_definition_index()`**: Gibt den Typ (`e_game_object_type`) zurück.
+*   **`bool = v:get_is_docked()`**: Prüft, ob das Fahrzeug gedockt ist.
+*   **`bool = v:get_is_visible()`**: Prüft Sichtbarkeit für das eigene Team.
+*   **`Position = v:get_position()`**: Gibt das `Position`-Objekt der Einheit zurück.
+*   **`count = v:get_waypoint_count()`**: Anzahl der Wegpunkte (funktioniert nicht im HUD-Skript).
+*   **`waypoint = v:get_waypoint(num)`**: Gibt einen Wegpunkt zurück (funktioniert nicht im HUD-Skript).
+
+### Positions-Methoden (p:...)
+Repräsentieren einen 3D-Punkt in der Welt. **Hinweis:** Bei Fahrzeugen ist x = Breitengrad, y = Höhe, z = Längengrad. Bei Holomap-Wegpunkten sind y und z oft vertauscht.
+*   **`float = p:x()`**: Gibt die X-Koordinate zurück.
+*   **`float = p:y()`**: Gibt die Y-Koordinate (Höhe) zurück.
+*   **`float = p:z()`**: Gibt die Z-Koordinate zurück.
+
+---
+
+## 4. Lua-Bibliotheken (`library_*.lua`)
+Diese Funktionen sind in den mitgelieferten Lua-Dateien definiert und können im Mod-Dev-Kit eingesehen werden.
+
+*   **`begin_load()`**: Standard-Initialisierung für Skynet/Revolution Hooks.
+*   **`update_ui_rectangle_outline()`**: Zeichnet einen Rahmen (Helper).
+*   **`get_screen_from_world()`**: Projektion für 2D-Karten.
