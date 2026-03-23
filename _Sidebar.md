@@ -1,39 +1,76 @@
 # 🧭 Navigation
 
-- [[Home]]
-
-### 🗺️ Einstieg
-- [[0. Home|Home]]
-- [[1. System-Guide|System-Guide/Was-ist-was]]
-- [[Fundament/Save-Editing|Save-Editing]]
-
-### 🏗️ Wissen & Basis
-- [[2. Fundament|Fundament/Uebersicht]]
-- [[3. Was ist möglich?|Was-ist-moeglich/Modding-Tiefen-Uebersicht]]
-- [[7. Code-Standards|Code-Standards/Uebersicht]]
-- [[Guides-und-Tutorials/Lua-Debugging|Lua-Debugging]]
-
-### 🔬 Labor & Forschung
-- **[[4. Game-Referenz|Game-Referenz/Uebersicht]]**
-    - [[Game-Referenz/Fahrzeug-Referenz/Einheiten-Uebersicht|Einheiten]]
-    - [[Game-Referenz/XML-Referenz/Attachment-System|Attachments]]
-    - [[Game-Referenz/XML-Referenz/Spezial-Objekte|Spezial-Objekte]]
-    - [[Game-Referenz/Lua-Referenz/Lua-Kernfunktionen|Lua-Funktionen]]
-    - [[Game-Referenz/Lua-Referenz/Globaler-Scope|Globaler Scope]]
-- [[5. Labor-Experimente|Labor-Experimente/Uebersicht]]
-- [[10. Kategorienübergreifend|Kategorienuebergreifende-Mods/Uebersicht]]
-- [[11. Eigene Mods|Eigene-Mods/Uebersicht]]
-
-### 🛠️ Praxis & Ressourcen
-- [[6. Guides & Tutorials|Guides-und-Tutorials/Uebersicht]]
-- [[8. Mod-Galerie|Mod-Galerie/Uebersicht]]
-- [[9. Sandkasten|Sandkasten/Uebersicht]]
-
-### ⚙️ System
-- [[12. Automatisierung|Automatisierung/Uebersicht]]
-- [[13. Spiel-Updates|Spiel-Updates/Uebersicht]]
-- [[14. Community|Community/Beitragen]]
+[[Home]]
 
 ---
-- [[Admin]]
-- [[GitHub Repo]](https://github.com/Jufie-bot/CC2-Mod-Sammlung)
+
+### 🗺️ Einstieg
+- [[Was ist was?|Was-ist-was]]
+
+### 🏗️ Fundament
+- [[CC2-Architektur]]
+- [[Modding-Grundlagen]]
+- [[Bekannte Grenzen|Bekannte-Grenzen]]
+- [[XML-Grundlagen]]
+- [[Lua-Hook-System]]
+- [[Save-Editing]]
+- [[Git-Quickstart]]
+
+### 🔍 Was ist möglich?
+- [[Modding-Tiefen|Modding-Tiefen-Uebersicht]]
+
+### 📖 Game-Referenz
+- [[Übersicht|Uebersicht]]
+  - [[Waffen-XML|Waffen-XML-Referenz]]
+  - [[XML-Parameter|XML-Parameter-Typen]]
+  - [[Attachment-System]]
+  - [[Spezial-Objekte]]
+  - [[Lua-Kernfunktionen]]
+  - [[Globaler Scope|Globaler-Scope]]
+  - [[Lua-Script-Analyse|Lua-Script-Analysis]]
+  - [[Einheiten|Einheiten-Uebersicht]]
+  - [[Constants|Constants-Vollreferenz]]
+
+### 🧪 Labor-Experimente
+- [[Übersicht|Uebersicht]]
+
+### 🛠️ Guides & Tutorials
+- [[Übersicht|Uebersicht]]
+- [[Entwickler-Guide-Index]]
+- [[Lua-Debugging]]
+
+### 📐 Code-Standards
+- [[Übersicht|Uebersicht]]
+- [[Allgemeine Regeln|Allgemeine-Regeln]]
+- [[Technisches Handbuch|Technisches-Handbuch]]
+- [[YAML-Frontmatter]]
+
+### 🗂️ Mod-Galerie
+- [[Alle Mods|Uebersicht]]
+- [[Kategorien-Liste]]
+- [[Forschungs-Berichte]]
+- [[Statistiken]]
+
+### 🏗️ Sandkasten
+- [[Übersicht|Uebersicht]]
+
+### 🔧 Kategorienübergreifend
+- [[Übersicht|Uebersicht]]
+
+### 👤 Eigene Mods
+- [[Übersicht|Uebersicht]]
+
+### ⚙️ Automatisierung
+- [[Übersicht|Uebersicht]]
+- [[Projekt-Entwicklung]]
+
+### 📅 Spiel-Updates
+- [[Übersicht|Uebersicht]]
+- [[CHANGELOG]]
+
+### 🌍 Community
+- [[Beitragen]]
+- [[Analyse einreichen|Analyse-einreichen]]
+
+---
+[GitHub Repo](https://github.com/Jufie-bot/CC2-Mod-Sammlung)
