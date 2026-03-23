@@ -9,31 +9,31 @@
 Dieses Wiki ist das technische Herzstück des CC2-Modding-Projekts. Hier findest du alles von den Grundlagen bis zu tiefen Code-Analysen.
 
 **Wo anfangen?**
-- 🆕 **Neu hier?** → [[Was ist was?|System-Guide/Was-ist-was]] erklärt die Philosophie und Struktur
-- 🏗️ **Grundlagen lernen?** → [[CC2-Architektur|Fundament/CC2-Architektur]] für die technische Basis
-- 🔬 **Analysen lesen?** → [[Mod-Galerie|Mod-Galerie/Uebersicht]] für alle analysierten Mods
+- 🆕 **Neu hier?** → [[Was ist was?|Was-ist-was]] erklärt die Philosophie und Struktur
+- 🏗️ **Grundlagen lernen?** → [[CC2-Architektur]] für die technische Basis
+- 🔬 **Analysen lesen?** → [[Kategorien-Liste]] für alle analysierten Mods
 
 ---
 
 ## 📚 Bereiche im Überblick
 
-| # | Bereich | Was findest du hier? |
-|:---|:---|:---|
-| 0 | [Home](Home) | Diese Seite — Dashboard & Einstieg |
-| 1 | [System-Guide](System-Guide/Was-ist-was) | Die Karte des Labors |
-| 2 | [Fundament](Fundament/CC2-Architektur) | Architektur, XML, Lua, Grenzen |
-| 3 | [Was ist möglich?](Was-ist-moeglich/Modding-Tiefen-Uebersicht) | Grenzen & Potenziale |
-| 4 | [Game-Referenz](Game-Referenz/Uebersicht) | Technik-Datenbank (XML, Lua, Constants) |
-| 5 | [Labor-Experimente](Labor-Experimente/Uebersicht) | Code-Vergleiche & Lösungen |
-| 6 | [Guides & Tutorials](Guides-und-Tutorials/Uebersicht) | Schritt-für-Schritt Anleitungen |
-| 7 | [Code-Standards](Code-Standards/Uebersicht) | Regeln sauberer Arbeit |
-| 8 | [Mod-Galerie](Mod-Galerie/Uebersicht) | Die kuratierte Sammlung |
-| 9 | [Sandkasten](Sandkasten/Uebersicht) | Bausteine & Snippets |
-| 10 | [Kategorienübergreifend](Kategorienuebergreifende-Mods/Uebersicht) | Externe Großprojekte |
-| 11 | [Eigene Mods](Eigene-Mods/Uebersicht) | Julians Projekte |
-| 12 | [Automatisierung](Automatisierung/Uebersicht) | Scripts & GitHub Actions |
-| 13 | [Spiel-Updates](Spiel-Updates/Uebersicht) | Patch-History & Auswirkungen |
-| 14 | [Community](Community/Beitragen) | Mitmachen & Feedback |
+| # | Bereich | Einstiegsseite | Was findest du hier? |
+|:---|:---|:---|:---|
+| 0 | Home | [Home](Home) | Diese Seite — Dashboard & Einstieg |
+| 1 | System-Guide | [Was ist was?](Was-ist-was) | Die Karte des Labors |
+| 2 | Fundament | [CC2-Architektur](CC2-Architektur) | Architektur, XML, Lua, Grenzen |
+| 3 | Was ist möglich? | [Modding-Tiefen](Modding-Tiefen-Uebersicht) | Grenzen & Potenziale |
+| 4 | Game-Referenz | [Waffen-XML](Waffen-XML-Referenz) | Technik-Datenbank |
+| 5 | Labor-Experimente | *(folgt)* | Code-Vergleiche & Lösungen |
+| 6 | Guides & Tutorials | [Lua-Debugging](Lua-Debugging) | Schritt-für-Schritt Anleitungen |
+| 7 | Code-Standards | [Allgemeine Regeln](Allgemeine-Regeln) | Regeln sauberer Arbeit |
+| 8 | Mod-Galerie | [Kategorien-Liste](Kategorien-Liste) | Die kuratierte Sammlung |
+| 9 | Sandkasten | *(folgt)* | Bausteine & Snippets |
+| 10 | Kategorienübergreifend | *(folgt)* | Externe Großprojekte |
+| 11 | Eigene Mods | *(folgt)* | Julians Projekte |
+| 12 | Automatisierung | [Projekt-Entwicklung](Projekt-Entwicklung) | Scripts & GitHub Actions |
+| 13 | Spiel-Updates | [CHANGELOG](CHANGELOG) | Patch-History & Auswirkungen |
+| 14 | Community | [Beitragen](Beitragen) | Mitmachen & Feedback |
 
 ---
 
@@ -55,4 +55,4 @@ Dieses Wiki ist das technische Herzstück des CC2-Modding-Projekts. Hier findest
 
 ---
 
-> **Mitmachen?** → [[Analyse einreichen|Community/Analyse-einreichen]] erklärt wie du Beiträge einreichen kannst.
+> **Mitmachen?** → [[Analyse einreichen|Analyse-einreichen]] erklärt wie du Beiträge einreichen kannst.
