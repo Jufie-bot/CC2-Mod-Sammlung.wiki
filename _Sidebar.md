@@ -63,6 +63,7 @@
   - [Statistiken](Statistiken)
   - **Audio**
   - **Gameplay**
+    - [logistics+](logistics+)
   - **Kategorienuebergreifende**
   - **UI**
     - [Analysis Island Turret Placement QoL](Analysis-Island-Turret-Placement-QoL)
